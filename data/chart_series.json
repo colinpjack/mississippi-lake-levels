@@ -1,5 +1,5 @@
 {
-  "generated_edt": "2026-12-01 02:06",
+  "generated_edt": "2026-12-01 02:20",
   "lake_as_of_iso": "2026-11-30T19:00:00+00:00",
   "lake_as_of_edt": "Nov 30, 2:00 PM EDT",
   "ff_as_of_iso": "2026-12-01T06:35:00+00:00",
@@ -862,7 +862,7 @@
     "ap": 1.2604166666666679,
     "gap": 0.609375,
     "historic_avg_m": 0.0,
-    "outlook_m": 0.0140963218482284
+    "outlook_m": 0.0
   },
   "rain_bump": {},
   "ytd_months": [
@@ -909,18 +909,18 @@
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 238.3735,
-      "delta_7d": 12.333333333333485,
+      "value": 238.37466666666668,
+      "delta_7d": 12.450000000001182,
       "unit": "m",
-      "as_of_iso": "2026-12-01T06:03:25+00:00"
+      "as_of_iso": "2026-12-01T07:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.36971428571428,
-      "delta_7d": 11.976636904762472,
+      "value": 156.37,
+      "delta_7d": 12.00520833333485,
       "unit": "m",
-      "as_of_iso": "2026-12-01T05:30:00+00:00"
+      "as_of_iso": "2026-12-01T06:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -951,18 +951,18 @@
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 238.3735,
-      "delta_7d": 12.333333333333485,
+      "value": 238.37466666666668,
+      "delta_7d": 12.450000000001182,
       "unit": "m",
-      "as_of_iso": "2026-12-01T06:03:25+00:00"
+      "as_of_iso": "2026-12-01T07:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.36971428571428,
-      "delta_7d": 11.976636904762472,
+      "value": 156.37,
+      "delta_7d": 12.00520833333485,
       "unit": "m",
-      "as_of_iso": "2026-12-01T05:30:00+00:00"
+      "as_of_iso": "2026-12-01T06:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -1071,10 +1071,10 @@
     "summit": {
       "label": "Summit Lake",
       "kind": "level",
-      "value": 279.8844583333333,
-      "delta_7d": 6.6041666666649235,
+      "value": 279.888,
+      "delta_7d": 0.1333333333320752,
       "unit": "m",
-      "as_of_iso": "2026-12-01T04:00:00+00:00"
+      "as_of_iso": "2026-12-01T06:00:00+00:00"
     },
     "mosque": {
       "label": "Mosque Lake",
@@ -1111,10 +1111,10 @@
     "lanark": {
       "label": "Lanark",
       "kind": "level",
-      "value": 144.25,
-      "delta_7d": 19.85416666666424,
+      "value": 144.2509090909091,
+      "delta_7d": 19.94507575757325,
       "unit": "m",
-      "as_of_iso": "2026-12-01T05:40:00+00:00"
+      "as_of_iso": "2026-12-01T06:40:00+00:00"
     },
     "carleton": {
       "label": "Carleton Place",

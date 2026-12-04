@@ -1,5 +1,5 @@
 {
-  "generated_edt": "2026-12-04 10:09",
+  "generated_edt": "2026-12-04 10:25",
   "lake_as_of_iso": "2026-12-04T12:00:00+00:00",
   "lake_as_of_edt": "Dec 4, 7:00 AM EDT",
   "ff_as_of_iso": "2026-12-04T14:35:00+00:00",
@@ -862,7 +862,7 @@
     "ap": 0.021250780274655767,
     "gap": 0.4646393712404979,
     "historic_avg_m": 0.0049999999999954525,
-    "outlook_m": -0.0095729494800878
+    "outlook_m": 0.0
   },
   "rain_bump": {
     "2026-12-06": 10.3,
@@ -915,18 +915,18 @@
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 238.493,
-      "delta_7d": 21.095833333333758,
+      "value": 238.49345454545454,
+      "delta_7d": 21.141287878788262,
       "unit": "m",
-      "as_of_iso": "2026-12-04T14:03:25+00:00"
+      "as_of_iso": "2026-12-04T15:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.41338834951455,
-      "delta_7d": 17.20827939589924,
+      "value": 156.4133391304348,
+      "delta_7d": 17.203357487923654,
       "unit": "m",
-      "as_of_iso": "2026-12-04T13:30:00+00:00"
+      "as_of_iso": "2026-12-04T14:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -957,18 +957,18 @@
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 238.493,
-      "delta_7d": 21.095833333333758,
+      "value": 238.49345454545454,
+      "delta_7d": 21.141287878788262,
       "unit": "m",
-      "as_of_iso": "2026-12-04T14:03:25+00:00"
+      "as_of_iso": "2026-12-04T15:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.41338834951455,
-      "delta_7d": 17.20827939589924,
+      "value": 156.4133391304348,
+      "delta_7d": 17.203357487923654,
       "unit": "m",
-      "as_of_iso": "2026-12-04T13:30:00+00:00"
+      "as_of_iso": "2026-12-04T14:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -1120,7 +1120,7 @@
       "value": 144.29,
       "delta_7d": 19.72499999999968,
       "unit": "m",
-      "as_of_iso": "2026-12-04T13:40:00+00:00"
+      "as_of_iso": "2026-12-04T14:40:00+00:00"
     },
     "carleton": {
       "label": "Carleton Place",

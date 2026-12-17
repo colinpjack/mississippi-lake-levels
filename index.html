@@ -10,31 +10,8 @@
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
-    .kpi-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
-    .kpi { background:#f4f8f9; border:1px solid #d7e4e8; border-radius:10px; padding:14px 12px; text-align:center; }
-    .kpi-label { margin:0 0 8px 0; font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#5a7a86; }
-    .kpi-value { margin:0; font-family:Arial,Helvetica,sans-serif; font-size:24px; font-weight:700; color:#1a3a4a; line-height:1.1; }
-    .kpi-sub { margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#6a7c84; line-height:1.35; }
-    .ticker { display:inline-block; margin-top:6px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:700; letter-spacing:0.02em; }
-    .ticker.up { color:#0b6e4f; }
-    .ticker.down { color:#c45c26; }
-    .ticker.flat { color:#5a7a86; font-size:14px; }
-    .data-fresh { font-family:Arial,Helvetica,sans-serif; text-align:right; min-width:168px; }
-    .data-fresh-heading { margin:0 0 8px 0; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#8eb8c8; }
-    .gauge-fresh { margin:0 0 8px 0; }
-    .gauge-fresh:last-child { margin-bottom:0; }
-    .gauge-fresh-name { margin:0; font-size:10px; letter-spacing:0.04em; text-transform:uppercase; color:#8eb8c8; }
-    .gauge-fresh-age { margin:2px 0 0 0; font-size:13px; font-weight:700; line-height:1.2; }
-    .gauge-fresh-age.fresh-ok { color:#7dcea0; }
-    .gauge-fresh-age.fresh-warn { color:#f4d35e; }
-    .gauge-fresh-age.fresh-stale { color:#e07a5f; }
-    .gauge-fresh-age.fresh-unknown { color:#b7d0da; }
-    .gauge-fresh-when { margin:2px 0 0 0; font-size:10px; color:#7a96a3; line-height:1.25; }
-    .banner-row { display:flex; align-items:center; gap:14px; }
-    .banner-copy { flex:1; min-width:0; }
-    .banner-copy h1 { margin:0; font-family:Georgia,serif; font-size:28px; line-height:1.15; font-weight:normal; color:#ffffff; }
     .temp-dial {
-      flex:0 0 100px; width:100px; height:100px; border-radius:50%;
+      flex:0 0 96px; width:96px; height:96px; border-radius:50%;
       display:flex; flex-direction:column; align-items:center; justify-content:center;
       text-align:center; box-sizing:border-box; border:3px solid #6ec3d4;
       background:radial-gradient(circle at 38% 32%, #2f6f7e 0%, #1a3a4a 78%);
@@ -53,9 +30,37 @@
     .temp-dial-trend.up { color:#e6c36a; }
     .temp-dial-trend.down { color:#7dcea0; }
     .temp-dial-trend.flat { color:#8eb8c8; }
+    .hero-mast { position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .hero-mast-copy { flex:1; min-width:0; padding-right:8px; }
+    .hero-eyebrow { margin:0 0 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#8eb8c8; }
+    .hero-name { margin:0; font-family:Georgia,serif; font-size:28px; line-height:1.1; font-weight:normal; color:#ffffff; }
+    .hero-tag { margin:6px 0 0 0; font-family:Georgia,serif; font-size:16px; line-height:1.3; color:#d5e8ee; }
+    .hero-updated { margin:8px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.4; color:#b7d0da; }
+    .fresh-panel {
+      font-family:Arial,Helvetica,sans-serif; text-align:left;
+      background:#f4f8f9; border:1px solid #d7e4e8; border-radius:14px; padding:14px 16px 12px;
+    }
+    .fresh-panel .data-fresh-heading { margin:0 0 10px 0; font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:#5a7a86; }
+    .fresh-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px 12px; }
+    .gauge-fresh { margin:0; }
+    .gauge-fresh-name { margin:0; font-size:10px; letter-spacing:0.04em; text-transform:uppercase; color:#5a7a86; }
+    .gauge-fresh-age { margin:3px 0 0 0; font-size:14px; font-weight:700; line-height:1.2; }
+    .gauge-fresh-age.fresh-ok { color:#0b6e4f; }
+    .gauge-fresh-age.fresh-warn { color:#9a6b12; }
+    .gauge-fresh-age.fresh-stale { color:#c45c26; }
+    .gauge-fresh-age.fresh-unknown { color:#6a7c84; }
+    .gauge-fresh-when { margin:2px 0 0 0; font-size:11px; color:#6a7c84; line-height:1.3; }
+    .data-fold { margin:0; }
+    .data-fold summary {
+      cursor:pointer; font-family:Georgia,serif; font-size:20px; line-height:1.3; color:#1a3a4a; font-weight:normal;
+    }
+    .data-fold summary::-webkit-details-marker { display:none; }
+    .data-fold summary::before { content:"▸  "; font-family:Arial,Helvetica,sans-serif; color:#5a7a86; font-size:14px; }
+    .data-fold[open] summary::before { content:"▾  "; }
+    .data-fold-note { margin:10px 0 12px 0; font-size:14px; line-height:1.45; color:#5a7078; font-family:Arial,Helvetica,sans-serif; }
     .hero {
       position:relative; overflow:hidden; box-sizing:border-box;
-      border-radius:16px; color:#ffffff;
+      border-radius:0; color:#ffffff;
       padding:22px 22px 26px;
       background:
         radial-gradient(90% 80% at 100% -10%, rgba(110,195,212,0.38), transparent 58%),
@@ -71,7 +76,7 @@
     .hero-title { margin:0; font-family:Georgia,serif; font-size:30px; line-height:1.12; font-weight:normal; color:#ffffff; }
     .hero-dek { margin:10px 0 0 0; max-width:38em; font-family:Georgia,serif; font-size:15.5px; line-height:1.45; color:#d7ebf1; }
     .hero-level { width:100%; display:flex; align-items:center; justify-content:flex-start; gap:14px; text-align:left; }
-    .hero-level-readout { min-width:0; }
+    .hero-level-readout { flex:0 0 auto; min-width:0; }
     .hero-spark {
       flex:1 1 auto; width:auto; min-width:0; margin:0; padding:7px 8px 6px; box-sizing:border-box;
       appearance:none; -webkit-appearance:none; cursor:zoom-in; color:inherit; font:inherit; text-align:left;
@@ -85,7 +90,7 @@
     .hero-spark-key .in { background:#8ed4b0; }
     .hero-spark-key .out { background:#f0b089; }
     .hero-level-label { margin:0 0 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#8eb8c8; }
-    .hero-level-value { margin:0; font-family:Arial,Helvetica,sans-serif; font-size:40px; font-weight:700; letter-spacing:-0.03em; line-height:0.95; font-variant-numeric:tabular-nums; }
+    .hero-level-value { margin:0; font-family:Arial,Helvetica,sans-serif; font-size:40px; font-weight:700; letter-spacing:-0.03em; line-height:1; white-space:nowrap; font-variant-numeric:tabular-nums; }
     .hero-level-unit, .hero-cell-value span { font-size:13px; font-weight:600; letter-spacing:0; color:#b7d0da; }
     .hero-level-note { margin:10px 0 0 0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.3; color:#d5e8ee; }
     .hero-level-hist { color:#b7d0da; }
@@ -116,25 +121,20 @@
     .lightbox-close { position:fixed; top:16px; right:20px; border:0; background:rgba(255,255,255,0.12); color:#fff; font:600 14px/1 Arial,Helvetica,sans-serif; padding:10px 14px; border-radius:8px; cursor:pointer; }
     .lightbox-hint { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); color:rgba(255,255,255,0.7); font:12px/1.4 Arial,Helvetica,sans-serif; }
     @media (max-width:640px) {
-      .kpi-grid { grid-template-columns:1fr 1fr; }
-      .banner-row { flex-wrap:wrap; align-items:flex-start; }
-      .banner-copy { flex:1 1 100%; }
-      .temp-dial { order:2; }
-      .data-fresh { order:3; flex:1 1 auto; margin-left:auto; min-width:0; text-align:right; }
-      .banner-copy h1 { font-size:24px; }
       .hero { padding:18px 16px 22px; }
+      .hero-name { font-size:24px; }
       .hero-spark-svg { height:58px; }
       .hero-title { font-size:26px; }
-      .hero-level-value { font-size:36px; }
+      .hero-level-value { font-size:32px; }
+      .temp-dial { flex-basis:84px; width:84px; height:84px; }
     }
     @media (max-width:420px) {
-      .kpi-grid { grid-template-columns:1fr; }
-      .kpi-value { font-size:22px; }
       .hero-rail { gap:6px; }
       .hero-cell { padding:8px 8px 9px; }
       .hero-cell-label { min-height:2.6em; }
       .hero-cell-value { font-size:16px; }
       .hero-dek { font-size:15px; }
+      .fresh-grid { gap:8px 6px; }
     }
   </style>
 </head>
@@ -149,44 +149,17 @@
       <td align="center">
         <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid #d5dde3;">
           <tr>
-            <td style="background:#1a3a4a;padding:28px 32px 24px 32px;">
-              <div class="banner-row">
-                <div class="banner-copy">
-                    <p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#8eb8c8;">Mississippi Lake · Ontario</p>
-                    <h1>Water Update</h1>
-                    <p style="margin:6px 0 0 0;font-family:Georgia,serif;font-size:16px;line-height:1.3;color:#d5e8ee;">for Mississippi Lake cottagers</p>
-                    <p style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;color:#b7d0da;">Updated 2026-12-17 05:38 EDT<br>Hourly · MVCA gauges</p>
-                </div>
-                <div class="temp-dial cold" title="Mississippi Lake water temperature · gauge probe · Dec 16, 2:00 PM EDT · vs yesterday" role="img" aria-label="Lake water 6.6 degrees Celsius, 44 degrees Fahrenheit, -0.2° vs yesterday"><p class="temp-dial-label">Water</p><p class="temp-dial-value">6.6<span>°C</span></p><p class="temp-dial-f">44<span>°F</span></p><p class="temp-dial-trend down">▼ -0.2°</p></div>
-                    <div class="data-fresh" title="How fresh each gauge reading is">
-                      <p class="data-fresh-heading">Gauge freshness</p>
-                      <div class="gauge-fresh" data-as-of="2026-12-16T19:00:00+00:00">
-                        <p class="gauge-fresh-name">Lake level</p>
-                        <p class="gauge-fresh-age fresh-unknown">Checking…</p>
-                        <p class="gauge-fresh-when">Dec 16, 2:00 PM EDT</p>
-                      </div>
-                      <div class="gauge-fresh" data-as-of="2026-12-17T09:35:00+00:00">
-                        <p class="gauge-fresh-name">Ferguson’s Falls</p>
-                        <p class="gauge-fresh-age fresh-unknown">Checking…</p>
-                        <p class="gauge-fresh-when">Dec 17, 4:35 AM EDT</p>
-                      </div>
-                      <div class="gauge-fresh" data-as-of="2026-12-17T09:45:00+00:00">
-                        <p class="gauge-fresh-name">Appleton</p>
-                        <p class="gauge-fresh-age fresh-unknown">Checking…</p>
-                        <p class="gauge-fresh-when">Dec 17, 4:45 AM EDT</p>
-                      </div>
-                    </div>
-              </div>
-            </td>
-          </tr>
-          <tr>
-            <td style="background:#2f6f7e;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#ffffff;">
-              <strong>Status:</strong> Near crest · MVCA Water Safety — check <a href="https://mvc.on.ca/flood-status/" style="color:#ffffff;">mvc.on.ca/flood-status</a> · Flooding not expected unless status changes
-            </td>
-          </tr>
-          <tr>
-            <td style="padding:18px 24px 8px 24px;">
+            <td style="padding:0;background:#1a3a4a;">
               <div class="hero hero-crest">
+                <div class="hero-mast">
+                  <div class="hero-mast-copy">
+                    <p class="hero-eyebrow">Mississippi Lake · Ontario</p>
+                    <h1 class="hero-name">Water Update</h1>
+                    <p class="hero-tag">for Mississippi Lake cottagers</p>
+                    <p class="hero-updated">Updated 2026-12-17 05:38 EDT · Hourly · MVCA gauges</p>
+                  </div>
+                  <div class="temp-dial cold" title="Mississippi Lake water temperature · gauge probe · Dec 16, 2:00 PM EDT · vs yesterday" role="img" aria-label="Lake water 6.6 degrees Celsius, 44 degrees Fahrenheit, -0.2° vs yesterday"><p class="temp-dial-label">Water</p><p class="temp-dial-value">6.6<span>°C</span></p><p class="temp-dial-f">44<span>°F</span></p><p class="temp-dial-trend down">▼ -0.2°</p></div>
+                </div>
                 <div class="hero-top">
                   <div class="hero-copy">
                     <p class="hero-kicker">Today on the lake</p>
@@ -225,45 +198,32 @@
             </td>
           </tr>
           <tr>
-            <td style="padding:12px 32px 8px 32px;">
-              <p style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#5a7a86;">December 16 - At a glance <span style="letter-spacing:0;text-transform:none;color:#8a9aa2;">· vs prior day</span></p>
-              <div class="kpi-grid">
-                <div class="kpi">
-                  <p class="kpi-label">Current lake level</p>
-                  <p class="kpi-value">134.28<span style="font-size:13px;font-weight:600;color:#5a7a86;"> m</span></p>
-                  <div><span class="ticker up" title="Change vs prior day">▲ +1.4 cm</span></div>
-                  <p class="kpi-sub">+13 cm vs historic avg<br>+18 cm vs early July</p>
-                </div>
-                <div class="kpi">
-                  <p class="kpi-label">Historic average</p>
-                  <p class="kpi-value">134.15<span style="font-size:13px;font-weight:600;color:#5a7a86;"> m</span></p>
-                  <p class="kpi-sub">for this date · 2014–2025<br>current is +13 cm vs avg</p>
-                </div>
-                <div class="kpi">
-                  <p class="kpi-label">7-day outlook</p>
-                  <p class="kpi-value" style="color:#c45c26;">134.31<span style="font-size:13px;font-weight:600;color:#5a7a86;"> m</span></p>
-                  <div><span class="ticker flat" title="Little change vs prior day">–</span></div>
-                  <p class="kpi-sub">+3 cm modeled change · 7 day<br>+2 cm modeled · 60 day</p>
-                </div>
-                <div class="kpi">
-                  <p class="kpi-label">Inflow · Ferguson’s Falls</p>
-                  <p class="kpi-value">46.0</p>
-                  <div><span class="ticker up" title="Change vs prior day">▲ +8.2</span></div>
-                  <p class="kpi-sub">m³/s<br>into Mississippi Lake</p>
-                </div>
-                <div class="kpi">
-                  <p class="kpi-label">Outflow · Appleton</p>
-                  <p class="kpi-value">49.4</p>
-                  <div><span class="ticker up" title="Change vs prior day">▲ +6.6</span></div>
-                  <p class="kpi-sub">m³/s<br>downstream of the lake</p>
-                </div>
-                <div class="kpi">
-                  <p class="kpi-label">In − out gap</p>
-                  <p class="kpi-value" style="color:#0b6e4f;">-3.4</p>
-                  <div><span class="ticker up" title="Change vs prior day">▲ +1.6</span></div>
-                  <p class="kpi-sub">m³/s · Draining<br>positive = lake filling</p>
+            <td style="padding:16px 20px 8px 20px;">
+              <div class="fresh-panel" title="How fresh each gauge reading is">
+                <p class="data-fresh-heading">Gauge freshness</p>
+                <div class="fresh-grid">
+                  <div class="gauge-fresh" data-as-of="2026-12-16T19:00:00+00:00">
+                    <p class="gauge-fresh-name">Lake level</p>
+                    <p class="gauge-fresh-age fresh-unknown">Checking…</p>
+                    <p class="gauge-fresh-when">Dec 16, 2:00 PM EDT</p>
+                  </div>
+                  <div class="gauge-fresh" data-as-of="2026-12-17T09:35:00+00:00">
+                    <p class="gauge-fresh-name">Ferguson’s Falls</p>
+                    <p class="gauge-fresh-age fresh-unknown">Checking…</p>
+                    <p class="gauge-fresh-when">Dec 17, 4:35 AM EDT</p>
+                  </div>
+                  <div class="gauge-fresh" data-as-of="2026-12-17T09:45:00+00:00">
+                    <p class="gauge-fresh-name">Appleton</p>
+                    <p class="gauge-fresh-age fresh-unknown">Checking…</p>
+                    <p class="gauge-fresh-when">Dec 17, 4:45 AM EDT</p>
+                  </div>
                 </div>
               </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#2f6f7e;padding:14px 32px;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#ffffff;">
+              <strong>Status:</strong> Near crest · MVCA Water Safety — check <a href="https://mvc.on.ca/flood-status/" style="color:#ffffff;">mvc.on.ca/flood-status</a> · Flooding not expected unless status changes
             </td>
           </tr>
           <tr>
@@ -283,9 +243,10 @@
             </td>
           </tr>
           <tr>
-            <td style="padding:16px 32px 8px 32px;font-family:Georgia,serif;font-size:16px;color:#243036;">
-              <h2 style="margin:0 0 8px 0;font-size:20px;color:#1a3a4a;">Chart data</h2>
-              <p style="margin:0 0 12px 0;font-size:14px;color:#5a7078;font-family:Arial,Helvetica,sans-serif;">Daily values from the chart above. Inflow = Ferguson’s Falls; outflow = Appleton. Modeled rows are the 7-day outlook (not an official forecast).</p>
+            <td style="padding:8px 32px 16px 32px;">
+              <details class="data-fold">
+              <summary>Chart data</summary>
+              <p class="data-fold-note">Daily values from the chart above. Inflow = Ferguson’s Falls; outflow = Appleton. Modeled rows are the 7-day outlook (not an official forecast).</p>
               <table class="data-table" role="table">
                 <thead>
                   <tr>
@@ -313,6 +274,7 @@
                 <tr class="proj"><td>Dec 23</td><td class="num">134.31</td><td class="num">38.8</td><td class="num">39.3</td><td class="tag">Modeled</td></tr>
                 </tbody>
               </table>
+              </details>
             </td>
           </tr>
           <tr>
@@ -332,9 +294,10 @@
             </td>
           </tr>
           <tr>
-            <td style="padding:16px 32px 8px 32px;font-family:Georgia,serif;font-size:16px;color:#243036;">
-              <h2 style="margin:0 0 8px 0;font-size:20px;color:#1a3a4a;">60-day chart data</h2>
-              <p style="margin:0 0 12px 0;font-size:14px;color:#5a7078;font-family:Arial,Helvetica,sans-serif;">Weekly samples from the 60-day chart (every 7th day, plus the first and last of each window). Modeled rows are the 60-day outlook (not an official forecast).</p>
+            <td style="padding:8px 32px 16px 32px;">
+              <details class="data-fold">
+              <summary>60-day chart data</summary>
+              <p class="data-fold-note">Weekly samples from the 60-day chart (every 7th day, plus the first and last of each window). Modeled rows are the 60-day outlook (not an official forecast).</p>
               <table class="data-table" role="table">
                 <thead>
                   <tr>
@@ -368,6 +331,7 @@
                 <tr class="proj"><td>Feb 14</td><td class="num">134.30</td><td class="num">14.3</td><td class="num">14.4</td><td class="tag">Modeled</td></tr>
                 </tbody>
               </table>
+              </details>
             </td>
           </tr>
           <tr>

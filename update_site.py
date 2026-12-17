@@ -1751,6 +1751,98 @@ def _balance_table_body(
     return "\n                ".join(rows)
 
 
+def _hero_spark_svg(series: dict) -> str:
+    """Combined 7-day thumbnail: lake level, inflow, and outflow on one chart."""
+    hist_lake = list(series.get("hist_lake") or [])
+    hist_ff = list(series.get("hist_ff") or [])
+    hist_ap = list(series.get("hist_ap") or [])
+    n_obs = min(len(hist_lake), len(hist_ff), len(hist_ap))
+    if n_obs < 2:
+        return ""
+    hist_lake, hist_ff, hist_ap = hist_lake[:n_obs], hist_ff[:n_obs], hist_ap[:n_obs]
+    proj_lake = list(series.get("proj_lake") or [])
+    proj_ff = list(series.get("proj_ff") or [])
+    proj_ap = list(series.get("proj_ap") or [])
+    n_proj = min(len(proj_lake), len(proj_ff), len(proj_ap))
+    proj_lake, proj_ff, proj_ap = proj_lake[:n_proj], proj_ff[:n_proj], proj_ap[:n_proj]
+
+    def _nums(seq):
+        return [float(v) for v in seq if v is not None]
+
+    flows = _nums(hist_ff + hist_ap + proj_ff + proj_ap)
+    levels = _nums(hist_lake + proj_lake)
+    if len(flows) < 2 or len(levels) < 2:
+        return ""
+    flow_hi = max(flows) * 1.12 or 1.0
+    span = max(levels) - min(levels)
+    mid = sum(levels) / len(levels)
+    half = max(0.03, span * 0.7)
+    lake_lo, lake_hi = mid - half, mid + half
+    n = n_obs + n_proj
+    width, height = 160.0, 56.0
+    pad_x, pad_y = 2.0, 3.0
+
+    def _xy(i: int, val: float, lo: float, hi: float) -> tuple[float, float]:
+        x = pad_x + (width - 2 * pad_x) * (i / (n - 1))
+        t = 0.0 if hi == lo else (val - lo) / (hi - lo)
+        t = max(0.0, min(1.0, t))
+        y = height - pad_y - t * (height - 2 * pad_y)
+        return x, y
+
+    def _pts(seq, lo, hi, start):
+        pts = []
+        for i, val in enumerate(seq):
+            if val is None:
+                continue
+            x, y = _xy(start + i, float(val), lo, hi)
+            pts.append(f"{x:.1f},{y:.1f}")
+        return pts
+
+    def _line(seq, lo, hi, color, width_px, start=0, dashed=False):
+        pts = _pts(seq, lo, hi, start)
+        if len(pts) < 2:
+            return ""
+        dash = ' stroke-dasharray="3.2 2.2"' if dashed else ""
+        return (
+            f'<polyline points="{" ".join(pts)}" fill="none" stroke="{color}" '
+            f'stroke-width="{width_px}" stroke-linejoin="round" stroke-linecap="round"{dash}/>'
+        )
+
+    # Outlook lines include the last observed point so the dash meets the solid line.
+    def _outlook(obs, proj):
+        if not proj or obs[-1] is None:
+            return []
+        return [obs[-1]] + list(proj)
+
+    today_x, _ = _xy(n_obs - 1, 0.0, 0.0, 1.0)
+    grid = ""
+    for frac in (0.28, 0.72):
+        y = pad_y + (height - 2 * pad_y) * frac
+        grid += (
+            f'<line x1="{pad_x:.1f}" y1="{y:.1f}" x2="{width - pad_x:.1f}" y2="{y:.1f}" '
+            f'stroke="rgba(255,255,255,0.12)" stroke-width="1"/>'
+        )
+    today = (
+        f'<line x1="{today_x:.1f}" y1="{pad_y:.1f}" x2="{today_x:.1f}" y2="{height - pad_y:.1f}" '
+        f'stroke="rgba(255,255,255,0.28)" stroke-width="1"/>'
+    )
+    level_c, inn_c, out_c = "#e7f6fb", "#8ed4b0", "#f0b089"
+    body = (
+        grid
+        + today
+        + _line(hist_ff, 0.0, flow_hi, inn_c, 1.6)
+        + _line(_outlook(hist_ff, proj_ff), 0.0, flow_hi, inn_c, 1.6, n_obs - 1, True)
+        + _line(hist_ap, 0.0, flow_hi, out_c, 1.6)
+        + _line(_outlook(hist_ap, proj_ap), 0.0, flow_hi, out_c, 1.6, n_obs - 1, True)
+        + _line(hist_lake, lake_lo, lake_hi, level_c, 2.15)
+        + _line(_outlook(hist_lake, proj_lake), lake_lo, lake_hi, level_c, 2.15, n_obs - 1, True)
+    )
+    return (
+        f'<svg class="hero-spark-svg" viewBox="0 0 {width:.0f} {height:.0f}" '
+        f'preserveAspectRatio="none" aria-hidden="true">{body}</svg>'
+    )
+
+
 def render_html(series: dict) -> None:
     lake = series["latest_lake"]
     ff = series["latest_ff"]
@@ -1925,6 +2017,111 @@ def render_html(series: dict) -> None:
     else:
         section_60 = ""
 
+    def _hero_move(delta, *, flat, digits, unit=""):
+        if delta is None or (isinstance(delta, float) and math.isnan(delta)):
+            return '<span class="hero-delta flat">–</span>'
+        if abs(delta) < flat:
+            return '<span class="hero-delta flat">steady</span>'
+        arrow = "▲" if delta > 0 else "▼"
+        cls = "up" if delta > 0 else "down"
+        return (
+            f'<span class="hero-delta {cls}">'
+            f"{arrow} {delta:+.{digits}f}{unit}</span>"
+        )
+
+    if status == "Filling":
+        hero_title, hero_tone = "The lake is filling", "fill"
+    elif status == "Near crest":
+        hero_title, hero_tone = "The lake is near a crest", "crest"
+    else:
+        hero_title, hero_tone = "The lake is draining", "drain"
+
+    if vs_hist is not None:
+        if abs(vs_hist) < 2:
+            vs_phrase = "The level is about even with the historic average for this date"
+        elif vs_hist > 0:
+            vs_phrase = f"The level is {vs_hist:.0f} cm above the historic average for this date"
+        else:
+            vs_phrase = f"The level is {abs(vs_hist):.0f} cm below the historic average for this date"
+        hist_chip = f"{vs_hist:+.0f} cm vs historic"
+    else:
+        vs_phrase = f"The level is {vs:+.0f} cm versus early July"
+        hist_chip = f"{vs:+.0f} cm vs early July"
+
+    if abs(gap) < 0.5:
+        balance_phrase = "Inflow and outflow are nearly balanced"
+    elif gap > 0:
+        balance_phrase = f"Inflow is leading outflow by {gap:.1f} m³/s"
+    else:
+        balance_phrase = f"Outflow is leading inflow by {abs(gap):.1f} m³/s"
+
+    if abs(dcm) < 0.5:
+        outlook_sentence = "The 7-day model is about flat"
+    elif dcm > 0:
+        outlook_sentence = f"The 7-day model rises about {abs(dcm):.0f} cm"
+    else:
+        outlook_sentence = f"The 7-day model eases about {abs(dcm):.0f} cm"
+    if has_60 and dcm_60 is not None and abs(dcm_60) >= 1:
+        word = "higher" if dcm_60 > 0 else "lower"
+        outlook_sentence += f", and about {abs(dcm_60):.0f} cm {word} in 60 days"
+
+    lake_day = _hero_move(
+        None if lake_delta is None else lake_delta * 100, flat=0.3, digits=1, unit=" cm"
+    )
+    ff_day = _hero_move(deltas.get("ff"), flat=0.4, digits=1)
+    ap_day = _hero_move(deltas.get("ap"), flat=0.4, digits=1)
+    out_day = _hero_move(
+        None if outlook_delta is None else outlook_delta * 100, flat=0.3, digits=1, unit=" cm"
+    )
+    spark_svg = _hero_spark_svg(series)
+    if spark_svg:
+        spark_btn = (
+            f'<button type="button" class="hero-spark" onclick="openChart(\'{chart_src}\')" '
+            f'title="7-day lake level, inflow, and outflow. Click for the full chart." '
+            f'aria-label="Open the full 7-day chart of lake level, inflow, and outflow">'
+            f"{spark_svg}"
+            f'<span class="hero-spark-key"><i class="lvl"></i>Level <i class="in"></i>In <i class="out"></i>Out</span>'
+            f"</button>"
+        )
+    else:
+        spark_btn = ""
+    hero_html = f"""<div class="hero hero-{hero_tone}">
+                <div class="hero-top">
+                  <div class="hero-copy">
+                    <p class="hero-kicker">Today on the lake</p>
+                    <h2 class="hero-title">{hero_title}</h2>
+                    <p class="hero-dek">{vs_phrase}. {balance_phrase}. {outlook_sentence}.</p>
+                  </div>
+                  <div class="hero-level">
+                    <div class="hero-level-readout">
+                      <p class="hero-level-label">Lake level</p>
+                      <p class="hero-level-value">{lake:.2f}<span class="hero-level-unit"> m</span></p>
+                      <p class="hero-level-note">{lake_day}<span class="hero-level-hist">{hist_chip}</span></p>
+                    </div>
+                    {spark_btn}
+                  </div>
+                </div>
+                <div class="hero-rail">
+                  <div class="hero-cell">
+                    <p class="hero-cell-label">Inflow</p>
+                    <p class="hero-cell-value">{ff:.1f}<span> m³/s</span></p>
+                    <p class="hero-cell-note">{ff_day}<br>Ferguson’s Falls</p>
+                  </div>
+                  <div class="hero-cell">
+                    <p class="hero-cell-label">Outflow</p>
+                    <p class="hero-cell-value">{ap:.1f}<span> m³/s</span></p>
+                    <p class="hero-cell-note">{ap_day}<br>Appleton</p>
+                  </div>
+                  <div class="hero-cell">
+                    <p class="hero-cell-label">7-day outlook</p>
+                    <p class="hero-cell-value">{proj:.2f}<span> m</span></p>
+                    <p class="hero-cell-note">{out_day}<br>modeled · not official</p>
+                  </div>
+                </div>
+                <p class="hero-foot">MVCA and Water Survey of Canada gauges. Charts below are a 7-day model outlook and a 60-day review — not official forecasts.</p>
+                <svg class="hero-wave" viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24c80 16 140-20 220-8s140 20 220 4 140-16 200-6v26H0z" fill="rgba(255,255,255,0.07)"/></svg>
+              </div>"""
+
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1980,6 +2177,53 @@ def render_html(series: dict) -> None:
     .temp-dial-trend.up {{ color:#e6c36a; }}
     .temp-dial-trend.down {{ color:#7dcea0; }}
     .temp-dial-trend.flat {{ color:#8eb8c8; }}
+    .hero {{
+      position:relative; overflow:hidden; box-sizing:border-box;
+      border-radius:16px; color:#ffffff;
+      padding:22px 22px 26px;
+      background:
+        radial-gradient(90% 80% at 100% -10%, rgba(110,195,212,0.38), transparent 58%),
+        linear-gradient(155deg, #102833 0%, #1a3a4a 46%, #2a6272 100%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);
+    }}
+    .hero-top {{ position:relative; display:flex; flex-direction:column; align-items:stretch; gap:16px; }}
+    .hero-copy {{ flex:1; min-width:0; }}
+    .hero-kicker {{ margin:0 0 8px 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#8ec9d4; }}
+    .hero-drain .hero-kicker {{ color:#8ed4b0; }}
+    .hero-fill .hero-kicker {{ color:#f0c2a4; }}
+    .hero-crest .hero-kicker {{ color:#e6c36a; }}
+    .hero-title {{ margin:0; font-family:Georgia,serif; font-size:30px; line-height:1.12; font-weight:normal; color:#ffffff; }}
+    .hero-dek {{ margin:10px 0 0 0; max-width:38em; font-family:Georgia,serif; font-size:15.5px; line-height:1.45; color:#d7ebf1; }}
+    .hero-level {{ width:100%; display:flex; align-items:center; justify-content:flex-start; gap:14px; text-align:left; }}
+    .hero-level-readout {{ min-width:0; }}
+    .hero-spark {{
+      flex:1 1 auto; width:auto; min-width:0; margin:0; padding:7px 8px 6px; box-sizing:border-box;
+      appearance:none; -webkit-appearance:none; cursor:zoom-in; color:inherit; font:inherit; text-align:left;
+      border:1px solid rgba(255,255,255,0.18); border-radius:12px; background:rgba(8,24,32,0.35);
+    }}
+    .hero-spark:hover {{ border-color:rgba(255,255,255,0.45); }}
+    .hero-spark-svg {{ display:block; width:100%; height:68px; }}
+    .hero-spark-key {{ display:flex; gap:7px; align-items:center; margin-top:4px; font-family:Arial,Helvetica,sans-serif; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color:#b7d0da; }}
+    .hero-spark-key i {{ display:inline-block; width:12px; height:2px; margin-right:3px; border-radius:1px; vertical-align:middle; }}
+    .hero-spark-key .lvl {{ background:#e7f6fb; }}
+    .hero-spark-key .in {{ background:#8ed4b0; }}
+    .hero-spark-key .out {{ background:#f0b089; }}
+    .hero-level-label {{ margin:0 0 6px 0; font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:#8eb8c8; }}
+    .hero-level-value {{ margin:0; font-family:Arial,Helvetica,sans-serif; font-size:40px; font-weight:700; letter-spacing:-0.03em; line-height:0.95; font-variant-numeric:tabular-nums; }}
+    .hero-level-unit, .hero-cell-value span {{ font-size:13px; font-weight:600; letter-spacing:0; color:#b7d0da; }}
+    .hero-level-note {{ margin:10px 0 0 0; display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-family:Arial,Helvetica,sans-serif; font-size:12px; line-height:1.3; color:#d5e8ee; }}
+    .hero-level-hist {{ color:#b7d0da; }}
+    .hero-delta {{ font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:700; letter-spacing:0.01em; }}
+    .hero-delta.up {{ color:#9ddeb8; }}
+    .hero-delta.down {{ color:#f0b089; }}
+    .hero-delta.flat {{ color:#c5dde4; font-weight:600; }}
+    .hero-rail {{ position:relative; display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:18px; }}
+    .hero-cell {{ background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:10px 12px 11px; }}
+    .hero-cell-label {{ margin:0; font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:#8eb8c8; }}
+    .hero-cell-value {{ margin:5px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:20px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }}
+    .hero-cell-note {{ margin:6px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:1.35; color:#c5dde4; }}
+    .hero-foot {{ position:relative; margin:14px 0 0 0; font-family:Arial,Helvetica,sans-serif; font-size:11px; line-height:1.4; color:#8eb8c8; }}
+    .hero-wave {{ position:absolute; left:0; right:0; bottom:0; width:100%; height:34px; display:block; }}
     .data-table {{ width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#243036; }}
     .data-table th {{ text-align:left; padding:8px 6px; border-bottom:2px solid #d5dde3; color:#5a7a86; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; font-weight:700; }}
     .data-table td {{ padding:7px 6px; border-bottom:1px solid #e4ebef; }}
@@ -2002,10 +2246,19 @@ def render_html(series: dict) -> None:
       .temp-dial {{ order:2; }}
       .data-fresh {{ order:3; flex:1 1 auto; margin-left:auto; min-width:0; text-align:right; }}
       .banner-copy h1 {{ font-size:24px; }}
+      .hero {{ padding:18px 16px 22px; }}
+      .hero-spark-svg {{ height:58px; }}
+      .hero-title {{ font-size:26px; }}
+      .hero-level-value {{ font-size:36px; }}
     }}
     @media (max-width:420px) {{
       .kpi-grid {{ grid-template-columns:1fr; }}
       .kpi-value {{ font-size:22px; }}
+      .hero-rail {{ gap:6px; }}
+      .hero-cell {{ padding:8px 8px 9px; }}
+      .hero-cell-label {{ min-height:2.6em; }}
+      .hero-cell-value {{ font-size:16px; }}
+      .hero-dek {{ font-size:15px; }}
     }}
   </style>
 </head>
@@ -2056,9 +2309,8 @@ def render_html(series: dict) -> None:
             </td>
           </tr>
           <tr>
-            <td style="padding:28px 32px 8px 32px;font-family:Georgia,serif;font-size:16px;line-height:1.55;color:#243036;">
-              <p style="margin:0 0 14px 0;">People of the Lake,</p>
-              <p style="margin:0 0 14px 0;">Live briefing for Mississippi Lake. Gauges below are from MVCA / Water Survey of Canada. The charts include a <strong>7-day model outlook</strong> and a <strong>60-day review &amp; outlook</strong> (not official forecasts).</p>
+            <td style="padding:18px 24px 8px 24px;">
+              {hero_html}
             </td>
           </tr>
           <tr>

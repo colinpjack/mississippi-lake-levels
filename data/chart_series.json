@@ -1,11 +1,11 @@
 {
-  "generated_edt": "2026-12-18 01:50",
+  "generated_edt": "2026-12-18 02:22",
   "lake_as_of_iso": "2026-12-17T19:00:00+00:00",
   "lake_as_of_edt": "Dec 17, 2:00 PM EDT",
-  "ff_as_of_iso": "2026-12-18T05:35:00+00:00",
-  "ff_as_of_edt": "Dec 18, 12:35 AM EDT",
-  "ap_as_of_iso": "2026-12-18T05:45:00+00:00",
-  "ap_as_of_edt": "Dec 18, 12:45 AM EDT",
+  "ff_as_of_iso": "2026-12-18T06:35:00+00:00",
+  "ff_as_of_edt": "Dec 18, 1:35 AM EDT",
+  "ap_as_of_iso": "2026-12-18T06:45:00+00:00",
+  "ap_as_of_edt": "Dec 18, 1:45 AM EDT",
   "water_temp_c": 6.64,
   "water_temp_delta_1d": 0.1108333333333329,
   "water_temp_delta_7d": -0.09333333333333371,
@@ -862,7 +862,7 @@
     "ap": 1.7468750000000028,
     "gap": 7.582291666666663,
     "historic_avg_m": -0.0020000000000095497,
-    "outlook_m": -0.005623188480001318
+    "outlook_m": 0.0
   },
   "rain_bump": {},
   "ytd_months": [
@@ -912,18 +912,18 @@
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 239.5365,
-      "delta_7d": 57.35833333333176,
+      "value": 239.537,
+      "delta_7d": 57.40833333333342,
       "unit": "m",
-      "as_of_iso": "2026-12-18T06:03:25+00:00"
+      "as_of_iso": "2026-12-18T07:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.87957142857144,
-      "delta_7d": 46.16999007936613,
+      "value": 156.879,
+      "delta_7d": 46.112847222221376,
       "unit": "m",
-      "as_of_iso": "2026-12-18T05:30:00+00:00"
+      "as_of_iso": "2026-12-18T06:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -936,36 +936,36 @@
     "ferguson": {
       "label": "Ferguson\u2019s Falls",
       "kind": "flow",
-      "value": 62.563235294117646,
-      "delta_7d": 30.428513071895424,
+      "value": 62.839999999999996,
+      "delta_7d": 30.705277777777773,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:35:00+00:00"
+      "as_of_iso": "2026-12-18T06:35:00+00:00"
     },
     "appleton": {
       "label": "Appleton",
       "kind": "flow",
-      "value": 52.792857142857144,
-      "delta_7d": 21.054315476190478,
+      "value": 52.89878048780488,
+      "delta_7d": 21.16023882113821,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:45:00+00:00"
+      "as_of_iso": "2026-12-18T06:45:00+00:00"
     }
   },
   "watershed_full": {
     "crotch": {
       "label": "Crotch Lake",
       "kind": "level",
-      "value": 239.5365,
-      "delta_7d": 57.35833333333176,
+      "value": 239.537,
+      "delta_7d": 57.40833333333342,
       "unit": "m",
-      "as_of_iso": "2026-12-18T06:03:25+00:00"
+      "as_of_iso": "2026-12-18T07:03:25+00:00"
     },
     "dalhousie": {
       "label": "Dalhousie Lake",
       "kind": "level",
-      "value": 156.87957142857144,
-      "delta_7d": 46.16999007936613,
+      "value": 156.879,
+      "delta_7d": 46.112847222221376,
       "unit": "m",
-      "as_of_iso": "2026-12-18T05:30:00+00:00"
+      "as_of_iso": "2026-12-18T06:30:00+00:00"
     },
     "mississippi": {
       "label": "Mississippi Lake",
@@ -978,18 +978,18 @@
     "ferguson": {
       "label": "Ferguson\u2019s Falls",
       "kind": "flow",
-      "value": 62.563235294117646,
-      "delta_7d": 30.428513071895424,
+      "value": 62.839999999999996,
+      "delta_7d": 30.705277777777773,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:35:00+00:00"
+      "as_of_iso": "2026-12-18T06:35:00+00:00"
     },
     "appleton": {
       "label": "Appleton",
       "kind": "flow",
-      "value": 52.792857142857144,
-      "delta_7d": 21.054315476190478,
+      "value": 52.89878048780488,
+      "delta_7d": 21.16023882113821,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:45:00+00:00"
+      "as_of_iso": "2026-12-18T06:45:00+00:00"
     },
     "shabomeka": {
       "label": "Shabomeka Lake",
@@ -1074,10 +1074,10 @@
     "summit": {
       "label": "Summit Lake",
       "kind": "level",
-      "value": 280.2013333333333,
-      "delta_7d": 25.479166666661968,
+      "value": 280.16049999999996,
+      "delta_7d": 21.99583333332953,
       "unit": "m",
-      "as_of_iso": "2026-12-18T04:00:00+00:00"
+      "as_of_iso": "2026-12-18T06:00:00+00:00"
     },
     "mosque": {
       "label": "Mosque Lake",
@@ -1114,10 +1114,10 @@
     "lanark": {
       "label": "Lanark",
       "kind": "level",
-      "value": 144.282,
-      "delta_7d": 7.3736111111117,
+      "value": 144.28181818181818,
+      "delta_7d": 7.355429292928761,
       "unit": "m",
-      "as_of_iso": "2026-12-18T05:40:00+00:00"
+      "as_of_iso": "2026-12-18T06:40:00+00:00"
     },
     "carleton": {
       "label": "Carleton Place",
@@ -1130,18 +1130,18 @@
     "marble": {
       "label": "Marble Lake outflow",
       "kind": "flow",
-      "value": 14.301470588235295,
-      "delta_7d": 5.507338643790851,
+      "value": 14.30875,
+      "delta_7d": 5.514618055555555,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:35:00+00:00"
+      "as_of_iso": "2026-12-18T06:35:00+00:00"
     },
     "dalhousie_out": {
       "label": "Dalhousie outlet",
       "kind": "flow",
-      "value": 22.470149253731343,
-      "delta_7d": 13.281607587064675,
+      "value": 22.429113924050633,
+      "delta_7d": 13.240572257383965,
       "unit": "m3s",
-      "as_of_iso": "2026-12-18T05:30:00+00:00"
+      "as_of_iso": "2026-12-18T06:30:00+00:00"
     },
     "galetta": {
       "label": "Galetta",

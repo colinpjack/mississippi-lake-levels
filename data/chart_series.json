@@ -1,11 +1,11 @@
 {
-  "generated_edt": "2026-12-25 21:40",
+  "generated_edt": "2026-12-25 22:11",
   "lake_as_of_iso": "2026-12-25T19:00:00+00:00",
   "lake_as_of_edt": "Dec 25, 2:00 PM EDT",
-  "ff_as_of_iso": "2026-12-26T01:35:00+00:00",
-  "ff_as_of_edt": "Dec 25, 8:35 PM EDT",
-  "ap_as_of_iso": "2026-12-26T01:45:00+00:00",
-  "ap_as_of_edt": "Dec 25, 8:45 PM EDT",
+  "ff_as_of_iso": "2026-12-26T02:35:00+00:00",
+  "ff_as_of_edt": "Dec 25, 9:35 PM EDT",
+  "ap_as_of_iso": "2026-12-26T02:45:00+00:00",
+  "ap_as_of_edt": "Dec 25, 9:45 PM EDT",
   "water_temp_c": 6.293333333333333,
   "water_temp_delta_1d": -0.006666666666666821,
   "water_temp_delta_7d": -0.4275000000000002,
@@ -862,7 +862,7 @@
     "ap": 8.254166666666663,
     "gap": 1.329513888888897,
     "historic_avg_m": 0.007999999999981355,
-    "outlook_m": 0.00012158815988527749
+    "outlook_m": 0.0
   },
   "rain_bump": {
     "2026-12-29": 8.86
@@ -938,18 +938,18 @@
     "ferguson": {
       "label": "Ferguson\u2019s Falls",
       "kind": "flow",
-      "value": 86.77,
-      "delta_7d": 13.427291666666662,
+      "value": 86.909375,
+      "delta_7d": 13.566666666666663,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:35:00+00:00"
+      "as_of_iso": "2026-12-26T02:35:00+00:00"
     },
     "appleton": {
       "label": "Appleton",
       "kind": "flow",
-      "value": 90.28181818181818,
-      "delta_7d": 29.863762626262627,
+      "value": 90.32352941176471,
+      "delta_7d": 29.905473856209156,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:45:00+00:00"
+      "as_of_iso": "2026-12-26T02:45:00+00:00"
     }
   },
   "watershed_full": {
@@ -980,18 +980,18 @@
     "ferguson": {
       "label": "Ferguson\u2019s Falls",
       "kind": "flow",
-      "value": 86.77,
-      "delta_7d": 13.427291666666662,
+      "value": 86.909375,
+      "delta_7d": 13.566666666666663,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:35:00+00:00"
+      "as_of_iso": "2026-12-26T02:35:00+00:00"
     },
     "appleton": {
       "label": "Appleton",
       "kind": "flow",
-      "value": 90.28181818181818,
-      "delta_7d": 29.863762626262627,
+      "value": 90.32352941176471,
+      "delta_7d": 29.905473856209156,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:45:00+00:00"
+      "as_of_iso": "2026-12-26T02:45:00+00:00"
     },
     "shabomeka": {
       "label": "Shabomeka Lake",
@@ -1132,18 +1132,18 @@
     "marble": {
       "label": "Marble Lake outflow",
       "kind": "flow",
-      "value": 16.065,
-      "delta_7d": 1.547291666666668,
+      "value": 16.109375,
+      "delta_7d": 1.5916666666666668,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:35:00+00:00"
+      "as_of_iso": "2026-12-26T02:35:00+00:00"
     },
     "dalhousie_out": {
       "label": "Dalhousie outlet",
       "kind": "flow",
-      "value": 42.47894736842105,
-      "delta_7d": 20.427905701754387,
+      "value": 42.78387096774193,
+      "delta_7d": 20.732829301075267,
       "unit": "m3s",
-      "as_of_iso": "2026-12-26T01:30:00+00:00"
+      "as_of_iso": "2026-12-26T02:30:00+00:00"
     },
     "galetta": {
       "label": "Galetta",
